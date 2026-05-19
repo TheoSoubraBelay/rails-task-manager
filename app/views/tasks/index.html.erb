@@ -1,0 +1,31 @@
+<div class="container py-5" style="max-width: 760px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">My tasks</h1>
+    <%= link_to "Add a new task", new_task_path, class: "btn btn-primary" %>
+  </div>
+
+  <ul class="list-group shadow-sm">
+    <% @tasks.each do |task| %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+          <%= link_to toggle_task_path(task),
+              data: { turbo_method: :patch },
+              class: "text-decoration-none" do %>
+            <% if task.completed %>
+              <i class="fa-regular fa-square-check text-success"></i>
+            <% else %>
+              <i class="fa-regular fa-square text-secondary"></i>
+            <% end %>
+          <% end %>
+
+          <%= link_to task.title, task_path(task),
+              class: "text-decoration-none #{'text-decoration-line-through text-muted' if task.completed}" %>
+        </div>
+
+        <%= link_to "Delete", task_path(task),
+            class: "btn btn-sm btn-outline-danger",
+            data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+      </li>
+    <% end %>
+  </ul>
+</div>
